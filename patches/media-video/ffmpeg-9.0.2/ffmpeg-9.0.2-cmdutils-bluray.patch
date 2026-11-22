@@ -1,0 +1,71 @@
+diff --git a/fftools/cmdutils.c b/fftools/cmdutils.c
+index 9fdd680..d02494d 100644
+--- a/fftools/cmdutils.c
++++ b/fftools/cmdutils.c
+@@ -57,7 +57,7 @@ AVDictionary *sws_dict;
+ AVDictionary *swr_opts;
+ AVDictionary *format_opts, *codec_opts;
+ 
+-int hide_banner = 0;
++int hide_banner = 1;
+ 
+ void uninit_opts(void)
+ {
+diff --git a/fftools/ffmpeg.c b/fftools/ffmpeg.c
+index b394243..bdb234f 100644
+--- a/fftools/ffmpeg.c
++++ b/fftools/ffmpeg.c
+@@ -660,6 +660,7 @@ static void print_report(int is_last_report, int64_t timer_start, int64_t cur_ti
+                    hours_sign, hours, mins, secs, (100 * us) / AV_TIME_BASE);
+     }
+ 
++    /*
+     if (bitrate < 0) {
+         av_bprintf(&buf, "bitrate=N/A");
+         av_bprintf(&buf_script, "bitrate=N/A\n");
+@@ -667,6 +668,7 @@ static void print_report(int is_last_report, int64_t timer_start, int64_t cur_ti
+         av_bprintf(&buf, "bitrate=%6.1fkbits/s", bitrate);
+         av_bprintf(&buf_script, "bitrate=%6.1fkbits/s\n", bitrate);
+     }
++    */
+ 
+     if (total_size < 0) av_bprintf(&buf_script, "total_size=N/A\n");
+     else                av_bprintf(&buf_script, "total_size=%"PRId64"\n", total_size);
+@@ -686,6 +688,7 @@ static void print_report(int is_last_report, int64_t timer_start, int64_t cur_ti
+     av_bprintf(&buf_script, "dup_frames=%"PRId64"\n", nb_frames_dup);
+     av_bprintf(&buf_script, "drop_frames=%"PRId64"\n", nb_frames_drop);
+ 
++    /*
+     if (speed < 0) {
+         av_bprintf(&buf, " speed=N/A");
+         av_bprintf(&buf_script, "speed=N/A\n");
+@@ -693,6 +696,7 @@ static void print_report(int is_last_report, int64_t timer_start, int64_t cur_ti
+         av_bprintf(&buf, " speed=%4.3gx", speed);
+         av_bprintf(&buf_script, "speed=%4.3gx\n", speed);
+     }
++    */
+ 
+     secs = (int)t;
+     ms = (int)((t - secs) * 1000);
+@@ -701,7 +705,7 @@ static void print_report(int is_last_report, int64_t timer_start, int64_t cur_ti
+     hours = mins / 60;
+     mins %= 60;
+ 
+-    av_bprintf(&buf, " elapsed=%"PRId64":%02d:%02d.%02d", hours, mins, secs, ms / 10);
++    // av_bprintf(&buf, " elapsed=%"PRId64":%02d:%02d.%02d", hours, mins, secs, ms / 10);
+ 
+     if (print_stats || is_last_report) {
+         const char end = is_last_report ? '\n' : '\r';
+diff --git a/libavformat/bluray.c b/libavformat/bluray.c
+index ade5ae9..aab048f 100644
+--- a/libavformat/bluray.c
++++ b/libavformat/bluray.c
+@@ -139,7 +139,7 @@ static int bluray_open(URLContext *h, const char *path, int flags)
+     */
+ 
+     /* load title list */
+-    num_title_idx = bd_get_titles(bd->bd, TITLES_RELEVANT, MIN_PLAYLIST_LENGTH);
++    num_title_idx = bd_get_titles(bd->bd, TITLES_ALL, MIN_PLAYLIST_LENGTH);
+     av_log(h, AV_LOG_INFO, "%d usable playlists:\n", num_title_idx);
+     if (num_title_idx < 1) {
+         return AVERROR(EIO);

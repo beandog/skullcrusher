@@ -1,0 +1,13 @@
+diff --git a/Console/CommandLine.php b/Console/CommandLine.php
+index e7f83ab..706b069 100644
+--- a/Console/CommandLine.php
++++ b/Console/CommandLine.php
+@@ -748,6 +748,8 @@ class Console_CommandLine
+                 // exact match
+                 return $opt;
+             }
++	    if(is_null($opt->long_name))
++		continue;
+             if (substr($opt->long_name, 0, strlen($str)) === $str) {
+                 // abbreviated long option
+                 $matches[] = $opt;

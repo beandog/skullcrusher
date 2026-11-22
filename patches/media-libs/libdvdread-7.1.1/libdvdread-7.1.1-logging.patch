@@ -1,0 +1,26 @@
+diff --git a/src/logger.c b/src/logger.c
+index 3651d0c..451f61a 100644
+--- a/src/logger.c
++++ b/src/logger.c
+@@ -32,6 +32,7 @@
+ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+                  dvd_logger_level_t level, const char *fmt, ... )
+ {
++    /*
+     va_list list;
+     va_start(list, fmt);
+     if(logcb && logcb->pf_log)
+@@ -44,7 +45,6 @@ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+ 
+         FILE *stream = (level == DVD_LOGGER_LEVEL_ERROR) ? stderr : tty_stream;
+ 
+-        /* no controlling terminal so fall back to stderr */
+         if (!stream)
+             stream = stderr;
+ 
+@@ -53,4 +53,5 @@ void DVDReadLog( void *priv, const dvd_logger_cb *logcb,
+         fprintf(stream, "\n");
+     }
+     va_end(list);
++    */
+ }
