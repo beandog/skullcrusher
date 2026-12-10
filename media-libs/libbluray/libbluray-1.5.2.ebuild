@@ -3,8 +3,13 @@
 
 EAPI=8
 
-SRC_URI="https://code.videolan.org/videolan/libbluray/-/archive/${PV}/libbluray-${PV}.tar.bz2"
-KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
+if [[ ${PV#9999} != ${PV} ]] ; then
+	inherit git-r3
+	EGIT_REPO_URI="https://code.videolan.org/videolan/libbluray.git"
+else
+	SRC_URI="https://code.videolan.org/videolan/libbluray/-/archive/1.5.2/libbluray-1.5.2.tar.bz2"
+	KEYWORDS="amd64 arm arm64 ~loong ~mips ppc ppc64 ~riscv ~sparc x86"
+fi
 
 inherit meson-multilib java-pkg-opt-2
 
