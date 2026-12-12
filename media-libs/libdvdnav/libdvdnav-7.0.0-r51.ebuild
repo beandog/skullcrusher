@@ -24,11 +24,11 @@ DEPEND="${RDEPEND}"
 
 PATCHES=(
 	"${FILESDIR}/${P}-beandog-disable-logs.patch"
+	"${FILESDIR}/${P}-beandog-disable-rce-notice.patch"
 )
 
 src_prepare() {
 	sed -i -e "s/'COPYING', //" -e "s/doc\/${PN}/doc\/${P}/" meson.build || die
-	epatch "${FILES}/libdvdnav-logger.patch"
 
 	default
 }
