@@ -12,3 +12,7 @@ LICENSE="PHP"
 SLOT="0"
 KEYWORDS="amd64 arm ~hppa ppc64 ~sparc x86"
 RDEPEND="dev-php/PEAR-PEAR"
+
+PATCHES=(
+	"${FILESDIR}/${P}-beandog-fix-braces.patch"
+)
