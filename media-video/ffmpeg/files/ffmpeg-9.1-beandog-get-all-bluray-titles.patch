@@ -1,0 +1,13 @@
+diff --git a/libavformat/bluray.c b/libavformat/bluray.c
+index ade5ae9..aab048f 100644
+--- a/libavformat/bluray.c
++++ b/libavformat/bluray.c
+@@ -139,7 +139,7 @@ static int bluray_open(URLContext *h, const char *path, int flags)
+     */
+ 
+     /* load title list */
+-    num_title_idx = bd_get_titles(bd->bd, TITLES_RELEVANT, MIN_PLAYLIST_LENGTH);
++    num_title_idx = bd_get_titles(bd->bd, TITLES_ALL, MIN_PLAYLIST_LENGTH);
+     av_log(h, AV_LOG_INFO, "%d usable playlists:\n", num_title_idx);
+     if (num_title_idx < 1) {
+         return AVERROR(EIO);
