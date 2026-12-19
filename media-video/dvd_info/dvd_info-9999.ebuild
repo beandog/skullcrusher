@@ -15,8 +15,8 @@ DESCRIPTION="DVD utilities to print information, copy tracks, backup, etc"
 HOMEPAGE="https://www.github.com/beandog/dvd_info"
 
 LICENSE="GPL-2"
-IUSE=""
+IUSE="mpv"
 
 DEPEND="media-libs/libdvdread
 	media-video/ffmpeg[dvd]
-	media-video/mpv[libmpv]"
+	mpv? ( media-video/mpv[libmpv] )"
