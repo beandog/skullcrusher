@@ -15,8 +15,8 @@ DESCRIPTION="Blu-ray utilities"
 HOMEPAGE="https://www.github.com/beandog/bluray_info"
 
 LICENSE="GPL-2"
-IUSE="mpv"
+IUSE="libmpv"
 
 DEPEND="media-libs/libbluray
 	media-video/ffmpeg[bluray]
-	mpv? ( media-video/mpv[libmpv,bluray] )"
+	libmpv? ( media-video/mpv[libmpv,bluray] )"
