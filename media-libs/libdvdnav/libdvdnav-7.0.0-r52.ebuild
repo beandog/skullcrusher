@@ -6,7 +6,7 @@ EAPI=8
 inherit meson-multilib
 
 DESCRIPTION="Library for DVD navigation tools"
-HOMEPAGE="https://www.videolan.org/developers/libdvdnav.html"
+HOMEPAGE="https://code.videolan.org/videolan/libdvdnav"
 if [[ ${PV} = 9999 ]]; then
 	inherit git-r3
 	EGIT_REPO_URI="https://code.videolan.org/videolan/libdvdnav.git"
