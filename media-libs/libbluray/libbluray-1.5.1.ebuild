@@ -14,7 +14,7 @@ fi
 inherit meson-multilib java-pkg-opt-2
 
 DESCRIPTION="Blu-ray playback libraries"
-HOMEPAGE="https://www.videolan.org/developers/libbluray.html"
+HOMEPAGE="https://code.videolan.org/videolan/libbluray"
 
 LICENSE="LGPL-2.1+"
 SLOT="0/3"
