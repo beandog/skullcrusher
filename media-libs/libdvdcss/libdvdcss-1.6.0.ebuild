@@ -6,7 +6,7 @@ EAPI="8"
 inherit meson
 
 DESCRIPTION="A portable abstraction library for DVD decryption"
-HOMEPAGE="https://www.videolan.org/developers/libdvdcss.html"
+HOMEPAGE="https://code.videolan.org/videolan/libdvdcss"
 SRC_URI="https://download.videolan.org/pub/${PN}/${PV}/${P}.tar.xz"
 
 LICENSE="GPL-2"
