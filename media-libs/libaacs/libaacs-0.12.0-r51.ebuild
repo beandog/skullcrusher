@@ -6,7 +6,7 @@ EAPI=8
 inherit multilib-minimal
 
 DESCRIPTION="Open implementation of the Advanced Access Content System (AACS) specification"
-HOMEPAGE="https://www.videolan.org/developers/libaacs.html"
+HOMEPAGE="https://code.videolan.org/videolan/libaacs"
 SRC_URI="https://downloads.videolan.org/pub/videolan/libaacs/${PV}/${P}.tar.xz"
 
 LICENSE="LGPL-2.1"
